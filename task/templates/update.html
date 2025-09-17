@@ -1,0 +1,46 @@
+{% extends 'base.html' %}
+
+{% block title %}
+Modifier |
+{% endblock title %}
+
+{% block content %}
+
+<section class="vh-100">
+  <div class="container py-5 h-100">
+    <div class="row d-flex justify-content-center align-items-center h-100">
+      <div class="col">
+        <div class="card" id="list1" style="border-radius: .75rem; background-color: #eff1f2;">
+          <div class="card-body py-4 px-4 px-md-5">
+
+            <p class="h1 text-center mt-3 mb-4 pb-3 text-primary">
+              <i class="fas fa-check-square me-1"></i>
+              <u>Modifier la tache</u>
+            </p>
+            <!-- entete de l'application  -->
+            <div class="pb-2">
+              <div class="card">
+                <div class="card-body">
+                  <form class="d-flex flex-row align-items-center" action="" method="POST">
+                    {% csrf_token %}
+                    {{ edit_task_form.tache}}
+                    <button type="submit" class="btn btn-success">confirmer</button>
+                  </form>
+                </div>
+              </div>
+            </div>
+            <!-- fin de l'entete de l'application -->
+            <hr class="my-4">
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+{% comment %}
+<form method="post">
+  {% csrf_token %}
+  {{edit_task_form}}
+  <button type="submit">Modifier</button>
+</form> {% endcomment %}
+{% endblock content %}
